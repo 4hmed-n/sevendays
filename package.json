@@ -1,0 +1,29 @@
+{
+  "name": "sevendays",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Seven small three.js scenes, one per day, on a calendar index page.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "budget": "node scripts/size-budget.mjs",
+    "stills": "node scripts/capture-stills.mjs",
+    "contact": "node scripts/contact-sheet.mjs",
+    "check:noassets": "node scripts/check-no-assets.mjs"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  },
+  "main": "index.js",
+  "keywords": []
+}

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>sevendays — 7 three.js scenes</title>
+  </head>
+  <body>
+    <div id="app">
+      <h1>sevendays</h1>
+      <p>7 three.js scenes in 7 days</p>
+      <div class="calendar">
+        <a href="scenes/glass.html" class="card"><h3>Day 1: Glass</h3><p>Refraction</p></a>
+        <a href="scenes/tide.html" class="card"><h3>Day 2: Tide</h3><p>Waves</p></a>
+        <a href="scenes/swarm.html" class="card"><h3>Day 3: Swarm</h3><p>Boids</p></a>
+      </div>
+    </div>
+    <style>
+      body { font-family: system-ui; margin: 0; padding: 20px; background: #0f172a; color: white; }
+      .calendar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+      .card { background: #1e293b; padding: 20px; border-radius: 8px; text-decoration: none; color: white; }
+      .card:hover { background: #334155; }
+    </style>
+  </body>
+</html>
