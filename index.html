@@ -80,6 +80,22 @@
         position: relative;
         overflow: hidden;
         box-shadow: var(--shadow);
+        min-height: 120px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      @media (max-width: 768px) {
+        .calendar {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+
+        .card {
+          padding: 20px;
+          min-height: 100px;
+        }
       }
 
       .card::before {
