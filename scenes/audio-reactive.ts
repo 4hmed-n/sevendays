@@ -43,7 +43,7 @@ scene.add(particles);
 // audio setup
 let audioContext: AudioContext | null = null;
 let analyser: AnalyserNode | null = null;
-let dataArray: Uint8Array | null = null;
+let dataArray: Uint8Array<ArrayBuffer> | null = null;
 
 async function setupAudio() {
   try {
@@ -79,7 +79,6 @@ function animate() {
   // normalize to 0-1
   const audioLevel = averageFrequency / 255;
 
-  // update particles based on audio
   const positions = geometry.attributes.position.array as Float32Array;
   const sizes = geometry.attributes.size.array as Float32Array;
 

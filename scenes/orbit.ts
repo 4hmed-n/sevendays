@@ -11,7 +11,7 @@ renderer.setSize(window.innerWidth, window.innerHeight);
 document.body.appendChild(renderer.domElement);
 
 // Orbiting spheres
-const spheres = [];
+const spheres: Array<{ mesh: THREE.Mesh; angle: number; radius: number; speed: number }> = [];
 for (let i = 0; i < 5; i++) {
   const geo = new THREE.SphereGeometry(0.2, 16, 16);
   const mat = new THREE.MeshLambertMaterial({ color: new THREE.Color().setHSL(i / 5, 1, 0.5) });
