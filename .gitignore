@@ -1,3 +1,44 @@
+# Dependencies
 node_modules/
+
+# Build output
 dist/
+build/
+.next/
+out/
+*.tsbuildinfo
+
+# Test artifacts
+tests/
+test/
+__tests__/
+coverage/
+.vitest/
+.vite/
+test-results/
+playwright-report/
+blob-report/
+.playwright/
+*.test.ts
+*.test.tsx
+*.spec.ts
+*.spec.tsx
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Editor / OS
 .DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.log

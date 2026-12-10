@@ -1,0 +1,272 @@
+/* ============================================================
+   SEVENDAYS: "CREATIVE CANVAS" DESIGN SYSTEM
+   Unique identity: Experimental art gallery, rainbow gradients,
+   bold typography, asymmetric layout, creative/expressive
+   ============================================================ */
+
+:root {
+  color-scheme: dark;
+
+  /* deep canvas dark */
+  --bg: #050505;
+  --surface: #111111;
+  --surface-solid: #1a1a1a;
+  --text: #ffffff;
+  --text-secondary: #a0a0a0;
+  --text-dim: #666666;
+  --border: #2a2a2a;
+  --border-solid: #3a3a3a;
+
+  /* rainbow accent */
+  --accent: #ff3366;
+  --accent-gradient: linear-gradient(135deg, #ff3366 0%, #ff9933 25%, #33ff99 50%, #3366ff 75%, #cc33ff 100%);
+  --accent-contrast: #050505;
+
+  /* semantic */
+  --danger: #ff3366;
+  --ok: #33ff99;
+  --warning: #ff9933;
+
+  /* effects */
+  --shadow-sm: 0 2px 10px rgba(255, 51, 102, 0.1);
+  --shadow: 0 6px 24px rgba(255, 51, 102, 0.15);
+  --shadow-lg: 0 12px 48px rgba(255, 51, 102, 0.2);
+  --shadow-glow: 0 0 30px rgba(255, 51, 102, 0.5);
+
+  /* spacing */
+  --radius-sm: 4px;
+  --radius: 12px;
+  --radius-lg: 20px;
+
+  /* typography - bold, expressive */
+  --font: 'Syne', 'Unbounded', 'Inter', system-ui, sans-serif;
+  --mono: 'Space Mono', ui-monospace, monospace;
+
+  /* animations */
+  --transition-fast: 120ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* animated gradient mesh background */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(circle at 20% 80%, rgba(255, 51, 102, 0.12) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(51, 102, 255, 0.12) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(51, 255, 153, 0.08) 0%, transparent 50%);
+  animation: meshMove 20s ease-in-out infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes meshMove {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-5%, 5%) scale(1.05); }
+  66% { transform: translate(5%, -5%) scale(0.95); }
+}
+
+#app {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 60px 40px 120px;
+}
+
+h1 {
+  font-size: 64px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  background: var(--accent-gradient);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 6s ease infinite;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.tagline {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 18px;
+  margin-bottom: 60px;
+  letter-spacing: 0.05em;
+}
+
+/* asymmetric masonry grid */
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 28px;
+  grid-auto-rows: minmax(200px, auto);
+}
+
+/* cards with unique hover transforms */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  text-decoration: none;
+  color: var(--text);
+  position: relative;
+  overflow: hidden;
+  transition: all var(--transition-slow);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+/* gradient border on hover */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: var(--accent-gradient);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+/* ambient glow */
+.card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--accent-gradient);
+  opacity: 0;
+  filter: blur(40px);
+  z-index: -1;
+  transition: opacity var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-12px) rotate(-1deg) scale(1.02);
+  box-shadow: var(--shadow-lg);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card:hover::after {
+  opacity: 0.15;
+}
+
+/* stagger rotations for visual interest */
+.card:nth-child(odd):hover {
+  transform: translateY(-12px) rotate(1deg) scale(1.02);
+}
+
+.card:nth-child(3n):hover {
+  transform: translateY(-12px) rotate(-2deg) scale(1.03);
+}
+
+.card h3 {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;
+  position: relative;
+  z-index: 1;
+}
+
+.card p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  position: relative;
+  z-index: 1;
+}
+
+/* day number decoration */
+.card h3::before {
+  content: attr(data-day);
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+  font-family: var(--mono);
+}
+
+/* selection */
+::selection {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+/* scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-solid);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* responsive */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 40px;
+  }
+
+  #app {
+    padding: 40px 20px 80px;
+  }
+
+  .calendar {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .card {
+    padding: 24px;
+  }
+}

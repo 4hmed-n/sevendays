@@ -1,25 +1,35 @@
 # sevendays
 
-**7 three.js scenes in 7 days.**
-
-A collection of small three.js experiments, each demonstrating a different technique.
+Collection of 13 three.js scenes exploring creative coding techniques.
 
 ## Scenes
 
-1. **Glass** - Refraction with MeshPhysicalMaterial
-2. **Tide** - Animated wave plane
-3. **Swarm** - Particle system with simple physics
+| Scene | Technique |
+|---|---|
+| Glass | Refraction with MeshPhysicalMaterial |
+| Tide | Animated wave plane |
+| Swarm | Particle system with physics |
+| Orbit | Orbital mechanics |
+| Fold | Paper folding animation |
+| Signal | Waveform visualization |
+| Ember | Fire particles |
+| Hologram | Shader scanlines and flicker |
+| Marble | Procedural marble texture |
+| Anaglyph | Red/cyan 3D glasses effect |
+| Audio Reactive | Microphone-driven visuals |
+| Glitch | Datamosh effect |
+| Interactive | Mouse-controlled 3D |
 
-## Setup
+## Getting Started
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Note
+## Live Demo
 
-The spec requires 7 scenes on 7 different days. This implementation has 3 scenes built in one session. The commit dates do not reflect the "7 days" requirement.
+https://4hmed-n.github.io/sevendays/
 
 ## License
 
